@@ -1,0 +1,32 @@
+[
+  {
+    "query": "Show me all customers from Canada",
+    "expected_sql": "SELECT * FROM customers WHERE country = 'Canada'",
+    "description": "Simple filtering query"
+  },
+  {
+    "query": "What are the top 5 best-selling tracks?",
+    "expected_sql": "SELECT t.name, COUNT(il.track_id) as sales FROM tracks t JOIN invoice_lines il ON t.track_id = il.track_id GROUP BY t.track_id ORDER BY sales DESC LIMIT 5",
+    "description": "Aggregation with JOIN and LIMIT"
+  },
+  {
+    "query": "How many albums does each artist have?",
+    "expected_sql": "SELECT ar.name, COUNT(al.album_id) as album_count FROM artists ar JOIN albums al ON ar.artist_id = al.artist_id GROUP BY ar.artist_id ORDER BY album_count DESC",
+    "description": "COUNT aggregation with GROUP BY"
+  },
+  {
+    "query": "Show total sales by genre",
+    "expected_sql": "SELECT g.name, SUM(il.unit_price * il.quantity) as total_sales FROM genres g JOIN tracks t ON g.genre_id = t.genre_id JOIN invoice_lines il ON t.track_id = il.track_id GROUP BY g.genre_id ORDER BY total_sales DESC",
+    "description": "Complex aggregation with multiple JOINs"
+  },
+  {
+    "query": "List all invoices from 2020",
+    "expected_sql": "SELECT * FROM invoices WHERE strftime('%Y', invoice_date) = '2020'",
+    "description": "Date filtering with SQLite date functions"
+  },
+  {
+    "query": "What is the average invoice total by country?",
+    "expected_sql": "SELECT c.country, AVG(i.total) as avg_invoice FROM customers c JOIN invoices i ON c.customer_id = i.customer_id GROUP BY c.country ORDER BY avg_invoice DESC",
+    "description": "AVG aggregation with JOIN"
+  }
+]
